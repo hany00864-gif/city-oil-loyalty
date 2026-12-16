@@ -156,6 +156,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div class="footer">City Oil Loyalty • PWA Preview • نموذج تجريبي غير مرتبط بقاعدة بيانات مركزية</div>
 <div class="note" style="margin:12px 0">لتثبيت النسخة على الموبايل: افتحها من Safari أو Chrome بعد رفعها على استضافة HTTPS، ثم اختر «إضافة إلى الشاشة الرئيسية» أو «Install app».</div>
 </main>
+<script src="./vendor/jsQR.js"></script>
 <script>
 const KEY='cityOilLoyaltyPrototypeV2', SETTINGS='cityOilRewardSettingsV2';
 const branches=['فرع 01','فرع 02','فرع 03','فرع 04','فرع 05'];
@@ -231,15 +232,45 @@ $('lookupQr').onclick=()=>openByQr($('scanCode').value);
 $('scanCode').addEventListener('keydown',e=>{if(e.key==='Enter')openByQr($('scanCode').value)});
 let scanStream=null,scanActive=false;
 $('startScan').onclick=async()=>{
- if(!('BarcodeDetector' in window)){ $('scanStatus').textContent='المسح بالكاميرا غير مدعوم في هذا المتصفح. استخدم خانة رمز العضوية وأدخل CO10021 مثلاً، أو امسح QR بكاميرا الهاتف ثم أدخل النص الظاهر.';return; }
+ if(!window.isSecureContext){$('scanStatus').textContent='الكاميرا تحتاج فتح الموقع من رابط HTTPS آمن.';return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('scanStatus').textContent='المتصفح لا يتيح الوصول للكاميرا. افتح الموقع في Safari أو Chrome مباشرة.';return;}
+ if(!('BarcodeDetector' in window) && typeof window.jsQR!=='function'){$('scanStatus').textContent='قارئ QR لم يتم تحميله. حدّث الصفحة وحاول مرة أخرى.';return;}
  try{
-  const detector=new BarcodeDetector({formats:['qr_code']});
-  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  let detector=null;
+  if('BarcodeDetector' in window){try{detector=new BarcodeDetector({formats:['qr_code']});}catch(e){detector=null;}}
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
   const video=$('scanVideo');video.srcObject=scanStream;video.classList.remove('hidden');await video.play();scanActive=true;
-  $('scanStatus').textContent='وجّه الكاميرا إلى QR الخاص بالعميل.';
-  const tick=async()=>{if(!scanActive)return;try{const codes=await detector.detect(video);if(codes.length){$('scanCode').value=codes[0].rawValue;stopScan();openByQr(codes[0].rawValue);return}}catch(e){}requestAnimationFrame(tick)};
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+  let busy=false,lastScan=0;
+  $('scanStatus').textContent=detector?'وجّه الكاميرا إلى QR الخاص بالعميل.':'الكاميرا تعمل. وجّهها إلى QR الخاص بالعميل.';
+  const tick=async()=>{
+   if(!scanActive)return;
+   if(video.readyState<2||!video.videoWidth){requestAnimationFrame(tick);return;}
+   const now=performance.now();
+   if(busy||now-lastScan<140){requestAnimationFrame(tick);return;}
+   busy=true;lastScan=now;
+   try{
+    let value=null;
+    if(detector){try{const codes=await detector.detect(video);if(codes.length)value=codes[0].rawValue;}catch(e){detector=null;}}
+    if(!value&&typeof window.jsQR==='function'){
+     const scale=Math.min(1,640/video.videoWidth);
+     canvas.width=Math.max(1,Math.round(video.videoWidth*scale));
+     canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
+     ctx.drawImage(video,0,0,canvas.width,canvas.height);
+     const frame=ctx.getImageData(0,0,canvas.width,canvas.height);
+     const found=window.jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'attemptBoth'});
+     if(found)value=found.data;
+    }
+    if(value){$('scanCode').value=value;stopScan();openByQr(value);return;}
+   }catch(e){}
+   finally{busy=false;}
+   if(scanActive)requestAnimationFrame(tick);
+  };
   requestAnimationFrame(tick);
- }catch(e){$('scanStatus').textContent='تعذر تشغيل الكاميرا. اسمح بالوصول للكاميرا أو استخدم الإدخال اليدوي.';}
+ }catch(e){
+  const msg=e&&e.name==='NotAllowedError'?'تم رفض إذن الكاميرا. اسمح لـ Safari باستخدام الكاميرا من إعدادات الموقع.':e&&e.name==='NotFoundError'?'لم يتم العثور على كاميرا في الجهاز.':'تعذر تشغيل الكاميرا. تأكد من إذن الكاميرا وافتح الموقع في Safari أو Chrome.';
+  $('scanStatus').textContent=msg;
+ }
 };
 function stopScan(){scanActive=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}$('scanVideo').classList.add('hidden')}
 $('clearCustomer').onclick=()=>{$('name').value='';$('phone').value='';$('staffResult').textContent='';$('transaction').classList.add('hidden');$('txResult').textContent='';activeId=null;render()};
