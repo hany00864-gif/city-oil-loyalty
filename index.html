@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="City Oil Loyalty - برنامج الولاء الرقمي التجريبي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>City Oil Loyalty | Prototype</title>
+<style>
+:root{--yellow:#ffd400;--red:#e3262e;--ink:#171717;--ink2:#252525;--bg:#f3f4f6;--muted:#707782;--line:#e7e9ed;--white:#fff;--green:#168653;--shadow:0 10px 30px #1018280c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.55}
+button,input,select{font:inherit}button{cursor:pointer}.top{background:var(--ink);color:#fff;border-bottom:5px solid var(--yellow)}
+.top-inner{max-width:1180px;margin:auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:27px;font-weight:900;letter-spacing:.4px;line-height:1}.brand b{color:var(--yellow)}.top-sub{color:#c7cbd1;font-size:12px;margin-top:7px}
+.demo-tag{background:#fff3b0;color:#5d4900;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:bold;white-space:nowrap}
+.wrap{max-width:1180px;margin:24px auto;padding:0 18px}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:#fff;color:#30343b;border-radius:12px;padding:12px 17px;font-weight:bold;transition:.15s}
+.tabs button.active{background:var(--yellow);border-color:var(--yellow);color:#111;box-shadow:0 4px 12px #ffd40035}
+.view{display:block}.hidden{display:none!important}.panel{background:#fff;border:1px solid #eceef1;border-radius:17px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+h1,h2,h3,p{margin-top:0}h2{font-size:19px;margin-bottom:5px}h3{font-size:15px;margin-bottom:10px}
+.sub{font-size:12px;color:var(--muted);margin-bottom:16px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:6px;margin:9px 0}.field label{font-size:12px;font-weight:bold;color:#555d68}
+.field input,.field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #dfe3e8;border-radius:10px;background:#fff;color:#20242a;outline:none}
+.field input:focus,.field select:focus{border-color:#d0a900;box-shadow:0 0 0 3px #ffd40028}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:bold}
+.primary{background:var(--yellow);color:#151515}.dark{background:var(--ink);color:#fff}.red{background:var(--red);color:#fff}.light{background:#f0f1f3;color:#222}.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{background:#fff8d8;border:1px solid #f4e6a2;border-right:4px solid var(--yellow);padding:12px 14px;border-radius:11px;font-size:12px;color:#514617}
+.success{background:#e9f7ef;border:1px solid #c9ebd7;color:#17613c;padding:11px 13px;border-radius:10px;font-size:13px}
+.error{background:#fff0f0;border:1px solid #ffd1d1;color:#9e2525;padding:11px 13px;border-radius:10px;font-size:13px}
+.muted{color:var(--muted);font-size:12px}.loyalty-card{background:radial-gradient(circle at 8% 95%,#ffffff12,transparent 28%),linear-gradient(125deg,#171717,#303030 70%,#171717);color:white;border:2px solid var(--yellow);border-radius:22px;padding:22px;position:relative;overflow:hidden;min-height:220px}
+.loyalty-card:after{content:"CITY OIL";position:absolute;left:12px;bottom:-26px;font-size:65px;font-weight:900;color:#ffffff09;pointer-events:none}
+.card-brand{font-size:25px;font-weight:900}.card-brand b{color:var(--yellow)}.member-name{font-size:19px;font-weight:bold;margin-top:20px}.card-meta{font-size:12px;color:#d6d8dc}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.member-code{background:#fff;color:#171717;border-radius:11px;padding:7px;text-align:center;font-size:10px;font-weight:bold;min-width:112px}
+.member-code img{display:block;width:96px;height:96px;image-rendering:pixelated;margin:auto;border-radius:4px}
+.member-code small{display:block;font-size:9px;color:#333;margin-top:3px}
+.scan-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.scan-row .field{flex:1;min-width:210px}
+.qr-help{font-size:11px;color:#68707a;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:19px;max-width:520px}.stat{background:#ffffff12;border:1px solid #ffffff14;border-radius:12px;padding:10px}.stat strong{display:block;color:var(--yellow);font-size:22px}.stat span{font-size:11px;color:#e0e0e0}
+.pill{display:inline-block;background:#fff3b0;color:#554400;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.kpi .label{color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:25px;margin-top:4px}.kpi small{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}td,th{text-align:right;padding:11px 10px;border-bottom:1px solid #edf0f2;white-space:nowrap}th{color:#69717d;background:#fafbfc;font-weight:bold}tbody tr:hover{background:#fffdf2}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.branch-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #eff0f2}.branch-row:last-child{border-bottom:0}.bar{height:8px;background:#f0f1f3;border-radius:20px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--yellow);border-radius:20px}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}.footer{text-align:center;color:#858b94;font-size:11px;padding:20px 8px}
+.section-head{margin-bottom:15px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{margin:16px auto}}
+@media(max-width:560px){.top-inner{padding:16px}.brand{font-size:23px}.wrap{padding:0 11px;margin:13px auto}.panel{padding:14px;border-radius:14px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tabs button{padding:11px 5px;font-size:11px}.grid,.grid.two{grid-template-columns:1fr}.loyalty-card{padding:16px;min-height:210px}.card-brand{font-size:22px}.member-code{min-width:75px;padding:9px 6px}.stats{gap:6px}.stat{padding:8px}.stat strong{font-size:19px}.demo-tag{font-size:10px;padding:6px 8px}.btn{padding:11px 12px}}
+
+/* PWA app experience */
+body{padding-bottom:env(safe-area-inset-bottom)}
+.app-tools{display:flex;align-items:center;gap:8px}
+.app-tools button{border:1px solid #555;background:#292929;color:#fff;border-radius:10px;padding:9px 12px;font-weight:bold;font-size:12px}
+.role-gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#171717,#292929);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.role-box{width:min(620px,100%);background:#fff;border-radius:24px;padding:24px;box-shadow:0 25px 80px #0005}
+.role-logo{font-size:32px;font-weight:900;color:#171717}.role-logo b{color:#e3262e}.role-box h1{font-size:21px;margin:14px 0 5px}.role-box>p{font-size:13px;color:#707782;margin-bottom:18px}
+.role-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.role-option{border:1px solid #e5e7eb;border-radius:16px;background:#fff;padding:16px 10px;text-align:center;color:#171717;min-height:118px}
+.role-option:active{transform:scale(.98)}.role-option strong{display:block;margin-top:8px;font-size:14px}.role-option span{font-size:11px;color:#707782}
+.role-icon{font-size:27px}.role-foot{font-size:11px;color:#707782;margin-top:16px;line-height:1.7}
+.view[hidden],.tabs[hidden]{display:none!important}
+@media(max-width:560px){
+ .top-inner{padding:13px 14px}.top-sub{font-size:10px}.wrap{padding:0 10px;margin:10px auto 18px}
+ .tabs{position:sticky;top:0;z-index:20;background:#f3f4f6;padding:7px 0;margin:0 0 10px;display:flex;gap:6px}
+ .tabs button{flex:1;padding:10px 5px;font-size:11px;border-radius:10px}
+ .panel{padding:13px;margin-bottom:11px}.grid{grid-template-columns:1fr!important}.grid.two{grid-template-columns:1fr!important}
+ .loyalty-card{padding:15px;min-height:205px}.member-code img{width:86px;height:86px}
+ .field{margin:7px 0}.field input,.field select{min-height:48px;font-size:16px}
+ .btn{min-height:46px;padding:12px 14px;font-size:14px}
+ .actions .btn{flex:1}.scan-row{align-items:stretch}.scan-row .field{min-width:100%;margin:0}.scan-row .btn{flex:1}
+ .kpi strong{font-size:23px}table{font-size:11px}td,th{padding:9px 8px}
+ .role-box{padding:19px;border-radius:20px}.role-options{grid-template-columns:1fr}.role-option{display:flex;align-items:center;gap:12px;text-align:right;min-height:70px;padding:12px 15px}.role-option strong{margin:0}.role-option span{display:block}.role-icon{width:38px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="role-gate" id="roleGate">
+ <div class="role-box">
+  <div class="role-logo">CITY <b>OIL</b></div>
+  <h1>أهلاً بك في برنامج الولاء</h1>
+  <p>اختر الواجهة المناسبة لبدء التجربة.</p>
+  <div class="role-options">
+   <button class="role-option" data-role="customer"><span class="role-icon">🎟️</span><span><strong>العميل</strong><span>كارت الولاء والنقاط والمكافآت</span></span></button>
+   <button class="role-option" data-role="staff"><span class="role-icon">🧑‍🔧</span><span><strong>الموظف</strong><span>بحث العميل وQR وتسجيل الزيارة</span></span></button>
+   <button class="role-option" data-role="admin"><span class="role-icon">📊</span><span><strong>الإدارة</strong><span>الفروع والعملاء والتقارير</span></span></button>
+  </div>
+  <div class="role-foot">هذه نسخة تجريبية ببيانات محفوظة على نفس الجهاز فقط. اختيار الواجهة هنا للتجربة وليس تسجيل دخول أو حماية صلاحيات فعلية.</div>
+ </div>
+</div>
+
+<header class="top"><div class="top-inner"><div><div class="brand">CITY <b>OIL</b></div><div class="top-sub">برنامج الولاء الرقمي • نموذج تجريبي للعرض</div></div><div class="app-tools"><span class="demo-tag">DEMO • بيانات افتراضية</span><button type="button" id="switchRole">تغيير الواجهة</button></div></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="التنقل الرئيسي">
+<button class="active" data-tab="customer">كارت العميل</button>
+<button data-tab="staff">شاشة الموظف</button>
+<button data-tab="admin">الإدارة والتقارير</button>
+</nav>
+
+<section id="customer" class="view">
+<div class="panel">
+<div class="row section-head"><div><h2>عضوية City Oil</h2><div class="sub">كارت العميل الرقمي — معاينة توضيحية</div></div><span class="pill">LOYALTY MEMBER</span></div>
+<div class="loyalty-card">
+<div class="card-top"><div><div class="card-brand">CITY <b>OIL</b></div><div class="member-name" id="cName">عميل City Oil</div><div class="card-meta" id="cPhone">اختر عميلاً من شاشة الموظف</div></div><div class="member-code" id="memberCode">MEMBER<br>DEMO</div></div>
+<div class="stats"><div class="stat"><strong id="cPoints">0</strong><span>نقطة متاحة</span></div><div class="stat"><strong id="cStamps">0 / 5</strong><span>أختام</span></div><div class="stat"><strong id="cVisits">0</strong><span>زيارة</span></div></div>
+<div class="row" style="margin-top:17px"><span class="card-meta">رقم العضوية: <b id="cId">—</b></span><span class="pill">كل زيارة تقرّبك للمكافأة</span></div>
+</div>
+<p class="muted" id="cHint" style="margin:12px 2px 0">هذه بطاقة معاينة وليست بطاقة Wallet فعلية. اختر عميلاً من شاشة الموظف لعرض بياناته.</p>
+</div>
+<div class="grid two">
+<div class="panel"><h3>كيف تجمع النقاط؟</h3><p class="muted" id="pointsRule">كل 10 ريالات من الفاتورة المؤهلة = نقطة واحدة.</p></div>
+<div class="panel"><h3>كيف تجمع الأختام؟</h3><p class="muted">ختم واحد لكل عملية تغيير زيت. عند اكتمال 5 أختام يستحق العميل المكافأة المحددة من الإدارة.</p></div>
+</div>
+<div class="panel"><h3>المكافآت المتاحة في النموذج</h3><div id="customerRewards" class="grid two"></div></div>
+</section>
+
+<section id="staff" class="view hidden">
+<div class="panel"><h2>مسح كارت العميل QR</h2><div class="sub">امسح الكود الظاهر على كارت العميل لفتح ملفه. إذا لم تتوفر الكاميرا، أدخل رقم العضوية المكتوب أسفل الكود.</div>
+<div class="scan-row"><div class="field"><label for="scanCode">رمز العضوية / نتيجة QR</label><input id="scanCode" placeholder="مثال: CITYOIL:CO10021"></div><button class="btn dark" id="lookupQr">فتح العميل</button><button class="btn primary" id="startScan">تشغيل الكاميرا</button></div>
+<div id="scanStatus" class="qr-help" aria-live="polite">جرّب الأكواد الافتراضية: CO10021 إلى CO10025.</div>
+<video id="scanVideo" class="hidden" playsinline style="width:100%;max-width:360px;border-radius:12px;margin-top:12px;background:#111"></video>
+</div>
+<div class="panel"><h2>البحث عن عميل أو تسجيل عميل جديد</h2><div class="sub">أدخل رقم الجوال للعثور على عميل موجود، أو أكمل الاسم لتسجيل عميل جديد.</div>
+<div class="grid"><div class="field"><label for="name">اسم العميل</label><input id="name" placeholder="اسم العميل"></div><div class="field"><label for="phone">رقم الجوال</label><input id="phone" placeholder="05xxxxxxxx" inputmode="tel"></div><div class="field"><label for="branch">الفرع</label><select id="branch"></select></div></div>
+<div class="actions"><button class="btn primary" id="saveCustomer">فتح ملف العميل</button><button class="btn light" id="clearCustomer">مسح الحقول</button></div><div id="staffResult" class="result" style="margin-top:12px" aria-live="polite"></div>
+</div>
+<div class="panel hidden" id="transaction"><div class="row"><div><h2>تسجيل زيارة / فاتورة</h2><div class="sub" id="activeCustomerLabel">العميل المحدد</div></div><span class="pill">عملية تجريبية</span></div>
+<div class="grid"><div class="field"><label for="amount">قيمة الفاتورة (ريال)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="مثال: 250"></div><div class="field"><label for="service">نوع الخدمة</label><select id="service"><option>تغيير زيت</option><option>تغيير فلتر</option><option>خدمة أخرى</option></select></div><div class="field"><label for="txBranch">الفرع المنفذ</label><select id="txBranch"></select></div></div>
+<p class="muted" id="earnRule">قاعدة العرض: كل 10 ريالات = نقطة واحدة، وكل تغيير زيت = ختم واحد.</p><button class="btn dark" id="addTx">اعتماد العملية وإضافة المكافآت</button><div id="txResult" class="result" style="margin-top:12px" aria-live="polite"></div>
+</div>
+<div class="panel hidden" id="redemption"><h2>استبدال مكافأة</h2><div class="sub">يتم الاستبدال من رصيد العميل التجريبي بعد التحقق من كفاية الرصيد.</div>
+<div class="grid two"><div class="field"><label for="redeemType">نوع الاستبدال</label><select id="redeemType"><option value="points">مكافأة النقاط</option><option value="stamps">مكافأة الأختام</option></select></div><div class="field"><label>الرصيد الحالي</label><input id="redeemBalance" disabled value="—"></div></div><button class="btn red" id="redeemBtn">تأكيد الاستبدال</button><div id="redeemResult" style="margin-top:12px"></div></div>
+</section>
+
+<section id="admin" class="view hidden">
+<div class="panel"><div class="row"><div><h2>لوحة مؤشرات البرنامج</h2><div class="sub">ملخص تفاعلي للبيانات التجريبية المسجلة على هذا الجهاز.</div></div><button class="btn red" id="reset">إعادة ضبط بيانات العرض</button></div>
+<div class="grid">
+<div class="kpi"><div class="label">العملاء</div><strong id="totalCustomers">0</strong><small>عدد ملفات العملاء</small></div>
+<div class="kpi"><div class="label">الزيارات</div><strong id="totalVisits">0</strong><small>عمليات الفواتير المسجلة</small></div>
+<div class="kpi"><div class="label">النقاط الممنوحة</div><strong id="totalPoints">0</strong><small>إجمالي النقاط المكتسبة</small></div>
+<div class="kpi"><div class="label">قيمة الفواتير</div><strong id="totalSales">0</strong><small>ريال سعودي • بيانات افتراضية</small></div>
+</div></div>
+<div class="panel"><h2>إعداد قواعد المكافآت</h2><div class="sub">المدير يحدد قيمة المكافآت وقواعد الاستحقاق — الإعدادات محفوظة محلياً لهذا المتصفح.</div>
+<div class="grid"><div class="field"><label for="pointsPer">كل كم ريال تُمنح نقطة؟</label><input id="pointsPer" type="number" min="1" step="1"></div><div class="field"><label for="rewardName">اسم مكافأة النقاط</label><input id="rewardName" placeholder="مثال: خصم على تغيير الزيت"></div><div class="field"><label for="rewardPoints">النقاط المطلوبة</label><input id="rewardPoints" type="number" min="1"></div><div class="field"><label for="stampReward">مكافأة 5 أختام</label><input id="stampReward" placeholder="مثال: فحص مجاني"></div></div>
+<button class="btn primary" id="saveReward">حفظ قواعد المكافآت</button><span class="muted" id="rewardStatus" style="margin-right:10px">—</span></div>
+<div class="grid two">
+<div class="panel"><h2>أداء الفروع</h2><div class="sub">مقارنة عدد الزيارات وقيمة الفواتير لكل فرع.</div><div id="branchReport"></div></div>
+<div class="panel"><h2>ملخص المكافآت</h2><div class="sub">الأرصدة الحالية والاستبدالات المسجلة.</div><div class="branch-row"><span>أرصدة النقاط المتاحة</span><b id="availablePoints">0</b></div><div class="branch-row"><span>الأختام المتاحة</span><b id="availableStamps">0</b></div><div class="branch-row"><span>عمليات الاستبدال</span><b id="redemptionCount">0</b></div></div>
+</div>
+<div class="panel"><h2>قائمة العملاء</h2><div class="sub">بيانات العملاء وأرصدة الولاء.</div><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الجوال</th><th>الفرع الأخير</th><th>النقاط</th><th>الأختام</th><th>الزيارات</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+<div class="panel"><h2>آخر العمليات</h2><div class="sub">سجل الزيارات والفواتير والاستبدالات التجريبية.</div><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>العميل</th><th>الفرع</th><th>الخدمة</th><th>قيمة الفاتورة</th><th>النقاط</th><th>الأختام</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+<div class="note">تنبيه: جميع الأرقام والأسماء الظاهرة في هذا النموذج افتراضية لأغراض العرض فقط، ولا تمثل عملاء أو معاملات حقيقية.</div>
+</section>
+<div class="footer">City Oil Loyalty • PWA Preview • نموذج تجريبي غير مرتبط بقاعدة بيانات مركزية</div>
+<div class="note" style="margin:12px 0">لتثبيت النسخة على الموبايل: افتحها من Safari أو Chrome بعد رفعها على استضافة HTTPS، ثم اختر «إضافة إلى الشاشة الرئيسية» أو «Install app».</div>
+</main>
+<script>
+const KEY='cityOilLoyaltyPrototypeV2', SETTINGS='cityOilRewardSettingsV2';
+const branches=['فرع 01','فرع 02','فرع 03','فرع 04','فرع 05'];
+const defaultSettings={pointsPer:10,rewardName:'خصم على تغيير الزيت',points:100,stamp:'فحص مجاني للسيارة'};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function seed(){
+ const customers=[
+  {id:'CO10021',name:'أحمد محمد',phone:'0501234567',points:72,stamps:3,visits:4,lastBranch:'فرع 01',history:[]},
+  {id:'CO10022',name:'خالد عبدالله',phone:'0552345678',points:135,stamps:1,visits:5,lastBranch:'فرع 02',history:[]},
+  {id:'CO10023',name:'سارة علي',phone:'0533456789',points:48,stamps:4,visits:3,lastBranch:'فرع 03',history:[]},
+  {id:'CO10024',name:'فهد سالم',phone:'0564567890',points:25,stamps:2,visits:2,lastBranch:'فرع 04',history:[]},
+  {id:'CO10025',name:'ناصر سعد',phone:'0545678901',points:90,stamps:0,visits:3,lastBranch:'فرع 05',history:[]}
+ ];
+ const txs=[
+  ['CO10021',250,'تغيير زيت','فرع 01',25,1],['CO10021',180,'تغيير فلتر','فرع 01',18,0],
+  ['CO10022',320,'تغيير زيت','فرع 02',32,1],['CO10022',240,'تغيير زيت','فرع 02',24,1],
+  ['CO10023',160,'تغيير زيت','فرع 03',16,1],['CO10024',250,'تغيير فلتر','فرع 04',25,0],
+  ['CO10025',300,'تغيير زيت','فرع 05',30,1]
+ ];
+ txs.forEach((t,i)=>{const c=customers.find(x=>x.id===t[0]);c.history.push({amount:t[1],service:t[2],branch:t[3],points:t[4],stamp:t[5],date:new Date(Date.now()-(i+1)*86400000).toISOString()})});
+ return {customers};
+}
+function loadDb(){try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):seed()}catch(e){return seed()}}
+let db=loadDb(),activeId=db.customers[0]?.id||null;
+let settings=(()=>{try{return {...defaultSettings,...JSON.parse(localStorage.getItem(SETTINGS)||'{}')}}catch(e){return {...defaultSettings}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function saveSettings(){try{localStorage.setItem(SETTINGS,JSON.stringify(settings))}catch(e){}}
+function customer(){return db.customers.find(c=>c.id===activeId)}
+function allTransactions(){return db.customers.flatMap(c=>c.history.map(t=>({...t,name:c.name,id:c.id}))).sort((a,b)=>new Date(b.date)-new Date(a.date))}
+function money(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}
+function render(){
+ const c=customer();
+ $('cName').textContent=c?.name||'عميل City Oil';$('cPhone').textContent=c?.phone||'اختر عميلاً من شاشة الموظف';
+ $('cPoints').textContent=c?.points??0;$('cStamps').textContent=(c?.stamps??0)+' / 5';$('cVisits').textContent=c?.visits??0;$('cId').textContent=c?.id||'—';
+ const QR_IMAGES={"CO10021": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABhUlEQVR4nO3aTWrDMBCG4XcqQ5c29AA5inyz0ptZR+kNrGVB4evCcpq2lHbjn9rjXcID/lDEaDTExO9PevgDAleuXLlytXdl9WmwHoA8f9NvmusUKkqSRgCuBgRJkj6r9XOdQuW6x/XSgfWAmTXb5zqyar58NmgQebk3uvpJzYVnvTe6aiUNAOlSsB6QVLbPdWRVa04yAAIWXx9l9cDdMNcZ1LT2d4OF1GHQfh417DX9EZT12YxkZrXe5wZSd/X+fhUVRLwV+HR5M+IYvL9fUjFfoYKIIxBV0ECYjt7phjXsNf3/VnV1p0rTFqYVHwiCttQLr6/9Iup+39cniDgGaWjr7+Jrv4y663MEYHG4mshXm0rQVrnOoz7mmJAbzC4SyeeYq6iPOWa6SNLo+349dZtj6rXB+vxYz9qtcx1ZfZtjxqGg1IW7M2C/6Y+mcoM9q2A9frdaVM37vhWQQanDRH4qJAtz0dlr+v+tbv09MDX5U1df0NAWv9cuqcz/G+XKlStXp1DvjnfCYWVQ8T0AAAAASUVORK5CYII=", "CO10022": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABl0lEQVR4nO2ZQW6DMBBF39SWsnSkHqBHMTerejM4Sg5QCS8jEf0ubLcokdpuCCTYCwP2k/w1DGPPYOLvNrz8A4JGNapRjWrU1ikrzWNd8liX6ki3qq7npny+xB4gvaLh7WwiuQkAW0vXnqhUfNzeTwflOzO/vq5npvzVc/X75VZs1K+UdfdecZdU9fsgIIHFUxmaJ11bVf/YVDH0kDdVB+Amg4utq2sPVLb9j49rODrKZ7Cmrv1Q1iUPJDMIE+q5GCSPdavqem4KSRKE7w5QHyRpdCJKUr9V9Y9NZdtnOwMQx9oRylyz/TLUzO+LnQFpdFIf1Px+SWqWWxmACJ/eCBMWx0ud3ar6x6Zm5xwBGBwEXDzDcVSr5yxI1ZiTmyvRpweImmjxfnkq5g0XpBHsvb4P69bVtQuq1jEZjqAPM1OfDrqi7q9rV1Q8eYijk3U5y9qIriekrmvIRjgb4NBw/PTlp8pW1T82dV3HFDXSWDwd2jlnSermnBM1UVKtEVputSB1U8fMB01gXszcqvpGNapRjWrUf6kvJ7jJH4Ky8O4AAAAASUVORK5CYII=", "CO10023": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABmElEQVR4nO2ZwY2kMBQF662R+gjSBjChmAw2pglpM4BQJgNzbAn09mDo7enLzKUbD9gHJKAkSuYB3x+Zr8f46xsQVKpSlapUpUqntI4GqVsE03ak39XrFFS0bSfwQLB6gm3bn6nXe52CmraMx7TIAyCp2d/rTJSki9W/8IqVuo2YXn3F01Lba6U1MAGwyExwv+gq1f4Q1ChJ6gDyt3bJZc7eXoemcu7vMj52aH0M9vQ6D6UeUD9JRM/4fXsM1O/qdWxqe99PHTnto0Ax/Z6BpfFeXmegWJdQrZ1LnJjAQzuvp6NtD6XaH4ca32aAYOJHk6e9CK+jUmvuYwr2ANgpGNp5DX/N/fMoPfw7EW1Ct918tv47eSL1v48JUwPRM8QUtu5C2fY/nLrrY7bXHHu/v13r2uqZ1H2NGf+CaMGjggUXay+vM1L2x8Xq2zl3k4vxOiLVPB4Y/1zz99djF7Yqv1T7Y1Ctc42ZS3tYI69+Z68jU2vuxzzVAUGYFQfQ7QaUa/+zqcc+ptdN+FT3l2pfqUpVqlKV+i71Dx6kmafHr+SiAAAAAElFTkSuQmCC", "CO10024": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABgUlEQVR4nO2aQW6DMBBF/9SWujRSD5CjmKObo+QAlcyyktHvwnZCiap2YyDxeIFgeBJfYzPzsRDi7zG9/QMClFJKKaWUOjslZVhgEgtgrpHxUF1dUJ4kGQEZc8CQJPmT2l9XF9Rc1vh9AvJrcLSuV6bsY2gRYm73RKV+o2R0pIw7PrFfqq57RwAzwGmIObL+6Dqr+uemSu4nAQAYiL/aBGCRY3X1QOXc39c4pwFSXoMjdfVAIVtJH00+kEw1Vs8Yzqr+uamSZziSwSWQtwkIQDH+mvsm1M1jLrZcuQQBDMVzsTxKVw/UquaUchMNGfKNpOu+JVUqOiPAAEP4WuoBR2ruG1I193UALoHB1QnQ3Lejaq/Nw6wabu6/6nPaUTc/SRaLEwHAac3Zj6r7mCKXBPL6ToZZZEPtr+uVqe0+JqfRAtMIAdynesyW1Db34uNHEh8HEADFh2N09UA97mNevoRAsuvNtLOqf25q63NKh41ru6+9tg0l+m+UUkoppVQX1DdoEQqC0w6TPgAAAABJRU5ErkJggg==", "CO10025": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAABn0lEQVR4nO3ZXWrjMBSG4feMBHOpQBeQpcg7mzXNDuyldAED1uWAzDcXktvGpUxvHP9JENsJD/hDObHlExP/H8OPbyBoqqmmmmpq78rq8FiXzMrGzMy6TXOdW/myiz1AekEklykbwLbKdSWVao2b3TP1yPz2uc6s/OK9SD6vesamvlTD/a8994yXVXPdBwEJLI5T+eTjQ9de0x9b1bkfSq07IL3IYHoo/r2mP7Yqc/9e4xrumfoz2DLXdZR1yQPJDJJHPVM5sm7TXFdQ6kOGUvJMxnBz+qyen+vcCkkSUZonO2SII0BQHf1e0x9b1bkHp1L8hIw0OqkP9Utpc7+OervXTiZSXfUYIWNxnOYV6F7TH1uhx0EcnSSVxU6r+/XVex+zjME8xHEy9ZvmOrf6cK9dXOWJyrS6X1HNlZ5uEH8DJJ81GKg+4W6T65IqjkAcnawLmXbNWVEte8hWXw4Ntz++/qmy1/TnUEFSD6ifV/r26/WnFur5uc6sln1Mi5qM+OqzSG/NzL2mP7b61McEJ+CxmbnX9E011VRTTX1X/QM5s8lU5QbpzwAAAABJRU5ErkJggg=="};
+ $('memberCode').innerHTML=c?(QR_IMAGES[c.id]?`<img alt="رمز عضوية ${esc(c.id)}" src="${QR_IMAGES[c.id]}"><small>${esc(c.id)}</small>`:`<div style="padding:14px 4px">QR<br>غير متاح لهذا العميل</div><small>${esc(c.id)}</small>`):'MEMBER<br>DEMO';
+ $('cHint').textContent=c?'عضويتك معروضة بوضع تجريبي. لا يوجد QR قابل للمسح أو تمرير فعلي إلى Wallet.':'هذه بطاقة معاينة وليست بطاقة Wallet فعلية. اختر عميلاً من شاشة الموظف لعرض بياناته.';
+ $('pointsRule').textContent=`كل ${settings.pointsPer} ريالات من الفاتورة المؤهلة = نقطة واحدة.`;
+ $('customerRewards').innerHTML=`<div class="note"><b>${esc(settings.rewardName||'مكافأة النقاط')}</b><br>تُتاح عند جمع ${settings.points} نقطة.</div><div class="note"><b>${esc(settings.stamp||'مكافأة الأختام')}</b><br>تُتاح عند جمع 5 أختام.</div>`;
+ const txs=allTransactions(),visits=db.customers.reduce((s,x)=>s+x.visits,0),earned=txs.reduce((s,t)=>s+t.points,0),sales=txs.reduce((s,t)=>s+t.amount,0);
+ $('totalCustomers').textContent=db.customers.length;$('totalVisits').textContent=visits;$('totalPoints').textContent=earned;$('totalSales').textContent=money(sales);
+ $('availablePoints').textContent=money(db.customers.reduce((s,x)=>s+x.points,0));$('availableStamps').textContent=db.customers.reduce((s,x)=>s+x.stamps,0);
+ $('redemptionCount').textContent=db.customers.reduce((s,x)=>s+(x.redemptions||[]).length,0);
+ $('customerRows').innerHTML=db.customers.length?db.customers.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.lastBranch||'—')}</td><td>${x.points}</td><td>${x.stamps}/5</td><td>${x.visits}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا توجد بيانات</td></tr>';
+ const branchHtml=branches.map(b=>{const list=txs.filter(t=>t.branch===b),v=list.length,rev=list.reduce((s,t)=>s+t.amount,0),pct=sales?Math.round(rev/sales*100):0;return `<div class="branch-row"><div style="flex:1"><div class="row"><b>${b}</b><span class="muted">${v} زيارة • ${money(rev)} ر.س</span></div><div class="bar"><i style="width:${pct}%"></i></div></div><b>${pct}%</b></div>`}).join('');
+ $('branchReport').innerHTML=branchHtml;
+ $('historyRows').innerHTML=txs.length?txs.slice(0,20).map(t=>`<tr><td>${new Date(t.date).toLocaleDateString('ar-SA')}</td><td>${esc(t.name)}</td><td>${esc(t.branch)}</td><td>${esc(t.service)}</td><td>${money(t.amount)} ر.س</td><td>+${t.points}</td><td>+${t.stamp}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">لا توجد عمليات مسجلة</td></tr>';
+ if(c){$('activeCustomerLabel').textContent=`العميل: ${c.name} • ${c.id}`;$('redeemBalance').value=`${c.points} نقطة / ${c.stamps} ختم`;$('redemption').classList.remove('hidden')}else{$('redemption').classList.add('hidden')}
+}
+function fillBranches(){['branch','txBranch'].forEach(id=>$(id).innerHTML=branches.map(b=>`<option>${b}</option>`).join(''))}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(typeof stopScan==='function')stopScan();document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==b.dataset.tab));render()}));
+$('saveCustomer').onclick=()=>{
+ const name=$('name').value.trim(),phone=$('phone').value.trim();
+ if(!phone){$('staffResult').innerHTML='<div class="error">أدخل رقم الجوال للبحث أو التسجيل.</div>';return}
+ let c=db.customers.find(x=>x.phone===phone);
+ if(!c&&!name){$('staffResult').innerHTML='<div class="error">العميل غير مسجل. أدخل اسمه لإنشاء ملف تجريبي جديد.</div>';return}
+ if(!c){c={id:'CO'+String(Date.now()).slice(-7),name,phone,points:0,stamps:0,visits:0,lastBranch:$('branch').value,history:[],redemptions:[]};db.customers.push(c)}
+ else if(name)c.name=name;
+ c.redemptions=c.redemptions||[];activeId=c.id;save();$('transaction').classList.remove('hidden');$('txBranch').value=$('branch').value;
+ $('staffResult').innerHTML=`<div class="success">تم فتح ملف العميل: <b>${esc(c.name)}</b> — رقم العضوية ${esc(c.id)}. يمكنك تسجيل زيارة أو استبدال مكافأة.</div>`;render();
+};
+
+function openByQr(raw){
+ const code=String(raw||'').trim().replace(/^CITYOIL:/i,'');
+ const c=db.customers.find(x=>x.id.toLowerCase()===code.toLowerCase());
+ if(!c){$('scanStatus').innerHTML='<span style="color:#b42318">لم يتم العثور على العضوية. جرّب CO10021 إلى CO10025.</span>';return}
+ activeId=c.id;$('name').value=c.name;$('phone').value=c.phone;$('branch').value=c.lastBranch||branches[0];
+ $('transaction').classList.remove('hidden');$('staffResult').innerHTML=`<div class="success">تم التعرف على العميل من QR: <b>${esc(c.name)}</b> — ${esc(c.id)}.</div>`;
+ $('scanStatus').textContent='تم التعرف على الكارت بنجاح.';$('txBranch').value=$('branch').value;render();
+}
+$('lookupQr').onclick=()=>openByQr($('scanCode').value);
+$('scanCode').addEventListener('keydown',e=>{if(e.key==='Enter')openByQr($('scanCode').value)});
+let scanStream=null,scanActive=false;
+$('startScan').onclick=async()=>{
+ if(!('BarcodeDetector' in window)){ $('scanStatus').textContent='المسح بالكاميرا غير مدعوم في هذا المتصفح. استخدم خانة رمز العضوية وأدخل CO10021 مثلاً، أو امسح QR بكاميرا الهاتف ثم أدخل النص الظاهر.';return; }
+ try{
+  const detector=new BarcodeDetector({formats:['qr_code']});
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  const video=$('scanVideo');video.srcObject=scanStream;video.classList.remove('hidden');await video.play();scanActive=true;
+  $('scanStatus').textContent='وجّه الكاميرا إلى QR الخاص بالعميل.';
+  const tick=async()=>{if(!scanActive)return;try{const codes=await detector.detect(video);if(codes.length){$('scanCode').value=codes[0].rawValue;stopScan();openByQr(codes[0].rawValue);return}}catch(e){}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+ }catch(e){$('scanStatus').textContent='تعذر تشغيل الكاميرا. اسمح بالوصول للكاميرا أو استخدم الإدخال اليدوي.';}
+};
+function stopScan(){scanActive=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}$('scanVideo').classList.add('hidden')}
+$('clearCustomer').onclick=()=>{$('name').value='';$('phone').value='';$('staffResult').textContent='';$('transaction').classList.add('hidden');$('txResult').textContent='';activeId=null;render()};
+$('addTx').onclick=()=>{
+ const c=customer(),amount=Number($('amount').value);
+ if(!c){$('txResult').innerHTML='<div class="error">افتح ملف عميل أولاً.</div>';return}
+ if(!Number.isFinite(amount)||amount<=0){$('txResult').innerHTML='<div class="error">أدخل قيمة فاتورة أكبر من صفر.</div>';return}
+ const points=Math.floor(amount/settings.pointsPer),stamp=$('service').value==='تغيير زيت'?1:0;
+ c.points+=points;c.stamps+=stamp;c.visits++;c.lastBranch=$('txBranch').value;
+ let rewardMsg=c.stamps>=5?` أصبح العميل مؤهلاً لمكافأة الأختام: ${esc(settings.stamp)}.`:'';
+ c.history.push({amount,points,stamp,branch:$('txBranch').value,service:$('service').value,date:new Date().toISOString()});
+ save();$('txResult').innerHTML=`<div class="success">تم تسجيل العملية بنجاح: <b>+${points} نقطة</b> و<b>+${stamp} ختم</b>.${rewardMsg}</div>`;$('amount').value='';render();
+};
+$('redeemBtn').onclick=()=>{
+ const c=customer();if(!c)return;const type=$('redeemType').value;c.redemptions=c.redemptions||[];
+ if(type==='points'){if(c.points<settings.points){$('redeemResult').innerHTML=`<div class="error">الرصيد غير كافٍ. المطلوب ${settings.points} نقطة والمتاح ${c.points}.</div>`;return}c.points-=settings.points;c.redemptions.push({type:'points',name:settings.rewardName,date:new Date().toISOString()});$('redeemResult').innerHTML=`<div class="success">تم استبدال ${settings.points} نقطة بمكافأة: ${esc(settings.rewardName)}.</div>`}
+ else{if(c.stamps<5){$('redeemResult').innerHTML=`<div class="error">الرصيد غير كافٍ. المطلوب 5 أختام والمتاح ${c.stamps}.</div>`;return}c.stamps-=5;c.redemptions.push({type:'stamps',name:settings.stamp,date:new Date().toISOString()});$('redeemResult').innerHTML=`<div class="success">تم استبدال 5 أختام بمكافأة: ${esc(settings.stamp)}.</div>`}
+ save();render();
+};
+$('pointsPer').value=settings.pointsPer;$('rewardName').value=settings.rewardName;$('rewardPoints').value=settings.points;$('stampReward').value=settings.stamp;
+$('saveReward').onclick=()=>{const pp=Math.floor(Number($('pointsPer').value)),rp=Math.floor(Number($('rewardPoints').value));if(!(pp>0&&rp>0)){$('rewardStatus').textContent='أدخل قيماً صحيحة أكبر من صفر.';return}settings={pointsPer:pp,rewardName:$('rewardName').value.trim()||'مكافأة النقاط',points:rp,stamp:$('stampReward').value.trim()||'مكافأة الأختام'};saveSettings();$('rewardStatus').textContent='تم حفظ القواعد التجريبية.';render()};
+$('reset').onclick=()=>{if(confirm('إعادة بيانات العرض الافتراضية؟ سيتم حذف التعديلات والعمليات المحلية الحالية.')){db=seed();activeId=null;save();$('transaction').classList.add('hidden');$('staffResult').textContent='تمت إعادة بيانات العرض الافتراضية.';$('txResult').textContent='';$('redeemResult').textContent='';render()}};
+
+const roleGate=$('roleGate');
+function setRole(role){
+ const allowed={customer:'customer',staff:'staff',admin:'admin'};
+ document.querySelectorAll('.tabs button').forEach(b=>{b.hidden=b.dataset.tab!==allowed[role];b.classList.toggle('active',b.dataset.tab===allowed[role]);});
+ document.querySelectorAll('.view').forEach(v=>{v.hidden=v.id!==allowed[role];v.classList.toggle('hidden',v.id!==allowed[role]);});
+ roleGate.style.display='none';localStorage.setItem('cityOilDemoRole',role);render();
+}
+document.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>setRole(b.dataset.role)));
+$('switchRole').addEventListener('click',()=>{stopScan();roleGate.style.display='flex'});
+const requestedRole=new URLSearchParams(location.search).get('mode');
+const savedRole=localStorage.getItem('cityOilDemoRole');
+if(requestedRole&&['customer','staff','admin'].includes(requestedRole))setRole(requestedRole);
+else if(savedRole&&['customer','staff','admin'].includes(savedRole))setRole(savedRole);
+fillBranches();db.customers.forEach(c=>{c.redemptions=c.redemptions||[];c.history=c.history||[]});save();render();
+</script>
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
