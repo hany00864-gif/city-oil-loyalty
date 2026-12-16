@@ -1,5 +1,5 @@
-const CACHE='city-oil-loyalty-pwa-v1';
-const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png'];
+const CACHE='city-oil-loyalty-pwa-v2';
+const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./vendor/jsQR.js'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
   self.skipWaiting();
